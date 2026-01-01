@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Jemputan Perkahwinan Aiman & Athirah</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #fff;
+      color: #444;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    section {
+      padding: 50px 20px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(to bottom, #f8c8d8, #ffffff);
+    }
+
+    .bismillah {
+      font-size: 1.4em;
+      margin-bottom: 20px;
+    }
+
+    /* NAMES */
+    .names h1 {
+      margin: 10px 0;
+      font-size: 2.2em;
+      color: #b76e79;
+    }
+
+    .dan {
+      font-size: 1.6em;
+      margin: 20px 0;
+      color: #b76e79;
+    }
+
+    /* IMAGE */
+    .photos img {
+      width: 90%;
+      max-width: 300px;
+      border-radius: 20px;
+      margin: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    /* HEADINGS */
+    h2 {
+      color: #b76e79;
+      margin-bottom: 20px;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: #fce4ec;
+      padding: 15px;
+      border-radius: 15px;
+      min-width: 70px;
+    }
+
+    .time-box span {
+      font-size: 1.6em;
+      color: #b76e79;
+      display: block;
+    }
+
+    /* BUTTON */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #b76e79;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: #9f5c65;
+    }
+
+    /* MAP */
+    iframe {
+      width: 90%;
+      max-width: 400px;
+      height: 300px;
+      border-radius: 15px;
+      border: none;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #f8c8d8;
+      padding: 25px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="hero">
+  <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+  <p>
+    Dengan penuh kesyukuran ke hadrat Allah SWT,  
+    kami dengan segala hormatnya menjemput  
+    Dato’ / Datin / Tuan / Puan / Encik / Cik  
+    ke majlis perkahwinan anakanda kami.
+  </p>
+</section>
+
+<!-- NAMES -->
+<section class="names">
+  <h1>Muhammad Aiman Bin Ariffin</h1>
+  <p class="dan">&</p>
+  <h1>Nur Athirah Binti Azman</h1>
+</section>
+
+<!-- PHOTOS -->
+<section class="photos">
+  <h2>Gambar Pengantin</h2>
+  <!-- Tukar src dengan gambar anda -->
+  <img src="gambar1.jpg" alt="Gambar Pengantin">
+  <img src="gambar2.jpg" alt="Gambar Pengantin">
+</section>
+
+<!-- DETAILS -->
+<section>
+  <h2>Butiran Majlis</h2>
+  <p><strong>Tarikh:</strong><br>Sabtu, 12 September 2026</p>
+  <p><strong>Masa:</strong><br>11.00 tengah hari – 4.00 petang</p>
+  <p><strong>Tempat:</strong><br>
+     Lorong Beringin,<br>
+     Jalan Panji Alam,<br>
+     21100 Kuala Terengganu,<br>
+     Terengganu
+  </p>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+  <h2>Detik Menuju Hari Bahagia</h2>
+  <div class="countdown">
+    <div class="time-box"><span id="days">0</span>Hari</div>
+    <div class="time-box"><span id="hours">0</span>Jam</div>
+    <div class="time-box"><span id="minutes">0</span>Minit</div>
+    <div class="time-box"><span id="seconds">0</span>Saat</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section>
+  <h2>Lokasi Majlis</h2>
+  <iframe 
+    src="https://www.google.com/maps?q=Lorong%20Beringin%20Jalan%20Panji%20Alam%20Kuala%20Terengganu&output=embed">
+  </iframe>
+</section>
+
+<!-- RSVP -->
+<section>
+  <h2>RSVP</h2>
+  <p>Mohon sahkan kehadiran anda</p>
+  <a class="btn" href="https://wa.me/60123456789" target="_blank">
+    RSVP melalui WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Semoga dengan kehadiran dan doa restu  
+    Tuan/Puan akan menyerikan lagi majlis kami.
+  </p>
+  <p>💗 Aiman & Athirah 💗</p>
+</footer>
+
+<!-- COUNTDOWN SCRIPT -->
+<script>
+  const weddingDate = new Date("September 12, 2026 11:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    document.getElementById("days").innerHTML = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerHTML = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById("minutes").innerHTML = Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById("seconds").innerHTML = Math.floor((diff / 1000) % 60);
+  }, 1000);
+</script>
+
+</body>
+</html>
